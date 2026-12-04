@@ -34,3 +34,8 @@ test('TC-BASE-05 sorting does not change the original list', () => {
   assert.deepEqual(SHOPS.map((s) => s.id), before);
   assert.equal(normalize(null), '');
 });
+
+test('TC-4156-03 searching "cafe" lists only Café Lumière', () => {
+  const result = searchShops(SHOPS, 'cafe');
+  assert.deepEqual(result.map((s) => s.name), ['Café Lumière']);
+});
