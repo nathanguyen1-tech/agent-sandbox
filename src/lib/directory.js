@@ -1,11 +1,12 @@
 // Pure logic of the shop directory. No DOM here, so it can be tested with node:test.
 
-/** Lower-case and strip accents, so "Écrin" matches "ecrin". */
+/** Lower-case, strip accents and collapse runs of spaces, so "Le  Petit Écrin" matches "le petit ecrin". */
 export function normalize(text) {
   return String(text ?? '')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
