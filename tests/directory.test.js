@@ -35,6 +35,28 @@ test('TC-BASE-05 sorting does not change the original list', () => {
   assert.equal(normalize(null), '');
 });
 
+test('TC-4159-01 search treats two spaces between words as one', () => {
+  assert.deepEqual(searchShops(SHOPS, 'Café  Lumière').map((s) => s.id), [1]);
+  assert.deepEqual(searchShops(SHOPS, 'Café Lumière').map((s) => s.id), [1]);
+});
+
+test('TC-4159-03 search ignores repeated and outer spaces, case and accents', () => {
+  assert.deepEqual(searchShops(SHOPS, '   Pages   &   Co  ').map((s) => s.id), [8]);
+  assert.deepEqual(searchShops(SHOPS, 'cafe   LUMIERE').map((s) => s.id), [1]);
+});
+
+test('TC-4159-04 a search with repeated spaces and no match returns an empty list', () => {
+  assert.deepEqual(searchShops(SHOPS, 'Café  Soleil'), []);
+});
+
+test('TC-4159-06 only spaces lists every shop and a single-space name still matches', () => {
+  const all = searchShops(SHOPS, '    ');
+  assert.equal(all.length, 8);
+  assert.deepEqual(all.map((s) => s.name), sortByName(SHOPS).map((s) => s.name));
+  assert.equal(all[0].name, 'Atelier Vélo');
+  assert.deepEqual(searchShops(SHOPS, 'Morning Brew').map((s) => s.id), [7]);
+});
+
 test('TC-4158-05 search behaviour is unchanged by the French heading and placeholder', () => {
   assert.deepEqual(searchShops(SHOPS, 'brew').map((s) => s.name), ['Morning Brew']);
   const cleared = searchShops(SHOPS, '');
