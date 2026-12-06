@@ -34,3 +34,11 @@ test('TC-BASE-05 sorting does not change the original list', () => {
   assert.deepEqual(SHOPS.map((s) => s.id), before);
   assert.equal(normalize(null), '');
 });
+
+test('TC-4158-05 search behaviour is unchanged by the French heading and placeholder', () => {
+  assert.deepEqual(searchShops(SHOPS, 'brew').map((s) => s.name), ['Morning Brew']);
+  const cleared = searchShops(SHOPS, '');
+  assert.equal(cleared.length, 8);
+  assert.equal(cleared[0].name, 'Atelier Vélo');
+  assert.deepEqual(searchShops(SHOPS, 'zzz'), []);
+});
