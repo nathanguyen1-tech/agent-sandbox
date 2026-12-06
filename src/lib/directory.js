@@ -1,11 +1,12 @@
 // Pure logic of the shop directory. No DOM here, so it can be tested with node:test.
 
-/** Lower-case and strip accents, so "Écrin" matches "ecrin". */
+/** Lower-case, strip accents and treat repeated spaces as one, so "Écrin" matches "ecrin" and "atelier  velo" matches "Atelier Vélo". */
 export function normalize(text) {
   return String(text ?? '')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    .replace(/\s+/g, ' ') // repeated spaces count as one (AB#4157)
     .trim();
 }
 
